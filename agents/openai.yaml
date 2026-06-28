@@ -1,0 +1,7 @@
+interface:
+  display_name: "周礼雅言"
+  short_description: "把现代口语改写成文雅又好笑的周礼劝诫体文案。"
+  default_prompt: "Use $zhouli-yayan to turn this modern Chinese sentence into a refined, humorous Zhouli-style reply."
+
+policy:
+  allow_implicit_invocation: true
