@@ -65,13 +65,13 @@
 在支持安装 GitHub skill 的 agent 里直接说：
 
 ```text
-帮我安装这个 skill：https://github.com/你的用户名/zhouli-yayan-skill
+帮我安装这个 skill：https://github.com/JP757315/zhouli-yayan-skill
 ```
 
-如果你的环境支持通用 skills CLI，也可以在发布后使用：
+如果你的环境支持通用 skills CLI，也可以使用：
 
 ```bash
-npx skills add 你的用户名/zhouli-yayan-skill
+npx skills add JP757315/zhouli-yayan-skill
 ```
 
 ### 方式二：手动安装到常见 runtime
@@ -89,13 +89,13 @@ npx skills add 你的用户名/zhouli-yayan-skill
 macOS / Linux:
 
 ```bash
-git clone https://github.com/你的用户名/zhouli-yayan-skill ~/.codex/skills/zhouli-yayan-skill
+git clone https://github.com/JP757315/zhouli-yayan-skill ~/.codex/skills/zhouli-yayan-skill
 ```
 
 Windows PowerShell:
 
 ```powershell
-git clone https://github.com/你的用户名/zhouli-yayan-skill "$env:USERPROFILE\.codex\skills\zhouli-yayan-skill"
+git clone https://github.com/JP757315/zhouli-yayan-skill "$env:USERPROFILE\.codex\skills\zhouli-yayan-skill"
 ```
 
 装好后重启 agent 或开启新会话，让 skill 被重新发现。
@@ -147,6 +147,22 @@ Use $zhouli-yayan 把下面这句话写成合乎周礼文案：
 
 ---
 
+## 非 Skill Agent 怎么用
+
+如果你使用的 AI 产品不支持 Agent Skills 自动安装，也可以直接使用本仓库的通用提示词：
+
+1. 打开 [UNIVERSAL_PROMPT.md](UNIVERSAL_PROMPT.md)。
+2. 复制其中的完整提示词。
+3. 粘贴到 ChatGPT、Claude、Gemini、Kimi、DeepSeek 或其他对话式 AI 的第一条消息里。
+4. 继续输入你想改写的现代句子，例如：
+
+```text
+请按上面的“周礼雅言”规则，回复这句话：
+“你都这么大了怎么还不结婚？”
+```
+
+---
+
 ## 工作原理
 
 周礼文案不是简单套模板，也不是把句子翻译成文言文。它做四件事：
@@ -190,6 +206,7 @@ zhouli-yayan-skill/
 ├── README.md              # GitHub 说明
 ├── SKILL.md               # Agent Skills 通用入口
 ├── UNIVERSAL_PROMPT.md    # 不支持 skills 的 agent 可直接复制
+├── LICENSE                # MIT 许可证
 ├── agents/
 │   └── openai.yaml        # Codex/OpenAI UI 元数据
 └── references/
@@ -204,19 +221,6 @@ zhouli-yayan-skill/
 - 不要把所有示例都塞进 `SKILL.md`，避免 skill 变臃肿。
 - 如果某个新场景经常出现，给它补充“现代场景 -> 人性问题 -> 可用典故”的映射。
 - 修改后可以用 `quick_validate.py` 校验 `SKILL.md` 的 frontmatter 和结构。
-
----
-
-## 上传到 GitHub
-
-```bash
-git init
-git add README.md SKILL.md UNIVERSAL_PROMPT.md agents references .gitignore LICENSE
-git commit -m "Add zhouli copywriter skill"
-git branch -M main
-git remote add origin https://github.com/你的用户名/zhouli-yayan-skill.git
-git push -u origin main
-```
 
 ---
 
